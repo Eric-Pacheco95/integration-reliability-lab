@@ -20,11 +20,10 @@
 <main class="wrap">
   <section class="intro">
     <h1>Will this webhook arrive twice?</h1>
-    <p>Replay delivery failures and inspect the retry schedule. The local relay uses the same policy with a durable SQLite queue.</p>
   </section>
   <div class="grid">
     <section class="panel config">
-      <div class="line"><h2>Test event</h2><span class="pill">Simulation</span></div>
+      <div class="line"><h2>Test event</h2><span class="hint">Simulation only</span></div>
       <label for="event-id">Idempotency key</label><input class="mono" id="event-id" value="invoice.104" maxlength="120">
       <label for="scenario">Receiver responses</label>
       <select id="scenario">
@@ -40,10 +39,9 @@
   "amount_cents": 12400
 }</textarea>
       <button id="send" class="primary">Submit test event</button>
-      <p class="hint">Submit the same key twice, then change the amount and submit it again.</p>
     </section>
     <section class="panel output">
-      <div class="line"><h2>Delivery log</h2><button id="reset">Reset</button></div>
+      <div class="line"><h2>Delivery log</h2><button id="reset">Reset scenario</button></div>
       <div id="summary">
         <div><span>Queue</span><b id="state"></b></div>
         <div><span>Attempts</span><b id="attempt"></b></div>
@@ -51,7 +49,7 @@
       </div>
       <p id="message" role="status"></p>
       <div class="actions">
-        <button class="primary" id="next">Next attempt</button>
+        <button class="primary" id="next" hidden>Next attempt</button>
         <button id="replay" hidden>Replay after repair</button>
       </div>
       <ol id="timeline" aria-label="Event timeline"></ol>

@@ -7,9 +7,12 @@ function log(title, detail) {
   const desc=document.createElement('div'), b=document.createElement('b');
   t.textContent='+'+elapsed+'s';
   b.textContent=title;
-  desc.append(b,detail);
+  desc.append(b);
+  const note=document.createElement('span');
+  note.textContent=detail;
+  desc.append(note);
   row.append(t,desc);
-  $('timeline').prepend(row);
+  if (state !== 'empty') $('timeline').prepend(row);
   $('message').textContent=detail;
   $('state').textContent=state;
   $('time').textContent=elapsed+'s';
@@ -22,6 +25,7 @@ function reset() {
   event=null; elapsed=0; count=0; state='empty'; delay=0;
   $('timeline').replaceChildren();
   $('scenario').disabled=false;
+  $('send').textContent='Submit test event';
   log('Ready for input','Choose a response sequence and submit a test event.');
 }
 function submit() {
@@ -39,8 +43,9 @@ function submit() {
   }
   event={id,raw,sequence:sequences[$('scenario').value]};
   $('scenario').disabled=true;
+  $('send').textContent='Resubmit event';
   state='pending';
-  log('202 · Accepted',id+' is queued. Deliver it to simulate the receiver response.');
+  log('202 · Accepted',id+' is queued.');
 }
 function next() {
   if (state!=='pending') return;

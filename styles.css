@@ -9,7 +9,7 @@ body,h1,h2,h3,p,ol,ul,pre,dl,dd{margin:0}
 body{min-width:300px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1136px;margin:auto;padding:0 clamp(16px,4vw,54px)}
 header{background:white;border-bottom:1px solid var(--line)}
-header .wrap,.line,.brand,.actions,.pill,button,.btn,footer{display:flex;align-items:center;gap:10px}
+header .wrap,.line,.brand,.actions,button,.btn,footer{display:flex;align-items:center;gap:10px}
 header .wrap,.line,footer{justify-content:space-between}
 header .wrap{min-height:74px}
 .brand{font-size:19px;font-weight:720;letter-spacing:-.65px}
@@ -25,7 +25,6 @@ small,.hint{font-size:13px;line-height:1.5;color:var(--muted)}
 .mono,code,pre,.overline{font-family:var(--mono)}
 .overline{font-size:11px;letter-spacing:.1em;font-weight:bold;color:var(--accent);text-transform:uppercase}
 .intro{padding:36px 0 24px}
-.intro p{margin-top:10px;max-width:74ch;font-size:16px}
 button,input,select,textarea,.btn{font:inherit;color:inherit;min-width:0;max-width:100%}
 button,.btn,input,select,textarea{background:white;border:1px solid #c6d1d9;border-radius:9px;padding:10px 13px}
 button,.btn{font-size:14px;font-weight:600;cursor:pointer;justify-content:center;min-height:40px;text-decoration:none}
@@ -37,8 +36,6 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 [hidden]{display:none!important}
 .actions{flex-wrap:wrap}
 .panel{border:1px solid var(--line);background:white;border-radius:16px;min-width:0;padding:23px}
-.pill{display:inline-flex;color:var(--accent);background:var(--wash);padding:5px 9px;font-size:12px;font-weight:650;border-radius:6px;gap:6px}
-.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .grid{display:grid;gap:18px;align-items:start}
 .line{flex-wrap:wrap}
 pre{padding:14px;border-radius:9px;background:#f2f5f7;font-size:13px;line-height:1.54;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -51,7 +48,6 @@ footer a{font-weight:600;text-decoration:none}
 @media(max-width:740px){
   header .wrap{min-height:64px}
   .intro{padding:24px 0 19px}
-  .intro p{font-size:15px}
   .brand{font-size:16px;gap:8px}
   .mark{height:30px;width:30px;padding:5px}
   .panel{padding:16px;border-radius:13px}
@@ -70,7 +66,7 @@ footer a{font-weight:600;text-decoration:none}
 .config label{display:block;font-size:13px;font-weight:650;margin:18px 0 7px}
 .config input,select,textarea,#send{width:100%}
 textarea{font:14px/1.5 var(--mono);resize:vertical;background:#f6f8fc}
-#send{margin:15px 0 9px}
+#send{margin-top:15px}
 #reset{padding:5px 10px;min-height:32px;font-size:13px}
 #summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;margin:19px 0;gap:4px;background:var(--ink);color:white;padding:20px;border-radius:11px}
 #summary span{color:#d7e5fc;font-size:13px}
@@ -78,6 +74,7 @@ textarea{font:14px/1.5 var(--mono);resize:vertical;background:#f6f8fc}
 #state{color:#9ad8ff}
 #message{min-height:48px;margin:0 0 14px;color:#324960}
 #timeline{list-style:none;margin-top:20px;padding:0}
+#timeline li:first-child span{display:none}
 #timeline li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
 #timeline time{color:var(--accent);font:600 13px var(--mono);padding-top:3px}
 #timeline b{display:block;color:var(--ink)}
@@ -86,6 +83,6 @@ textarea{font:14px/1.5 var(--mono);resize:vertical;background:#f6f8fc}
   #summary{padding:14px}
   #summary b{font-size:17px}
   #summary span{font-size:12px}
-  textarea{height:85px}
+  textarea{min-height:110px}
   .config label{margin-top:12px}
 }
