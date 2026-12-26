@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integration Reliability Lab · Eric Pacheco</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h16m-4-4 4 4-4 4M21 16H5m4 4-4-4 4-4"/></svg>
+      Integration Reliability Lab
+    </div>
+    <a href="https://github.com/Eric-Pacheco95/integration-reliability-lab">GitHub ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Will this webhook arrive twice?</h1>
+    <p>Replay delivery failures and inspect the retry schedule. The local relay uses the same policy with a durable SQLite queue.</p>
+  </section>
+  <div class="grid">
+    <section class="panel config">
+      <div class="line"><h2>Test event</h2><span class="pill">Simulation</span></div>
+      <label for="event-id">Idempotency key</label><input class="mono" id="event-id" value="invoice.104" maxlength="120">
+      <label for="scenario">Receiver responses</label>
+      <select id="scenario">
+        <option value="rate">429 → 503 → 201</option>
+        <option value="timeout">Timeout → 200</option>
+        <option value="failure">503 four times</option>
+        <option value="invalid">400 Bad Request</option>
+        <option value="ok">201 Created</option>
+      </select>
+      <label for="payload">JSON payload</label>
+      <textarea id="payload" spellcheck="false" rows="5">{
+  "invoice": "INV-104",
+  "amount_cents": 12400
+}</textarea>
+      <button id="send" class="primary">Submit test event</button>
+      <p class="hint">Submit the same key twice, then change the amount and submit it again.</p>
+    </section>
+    <section class="panel output">
+      <div class="line"><h2>Delivery log</h2><button id="reset">Reset</button></div>
+      <div id="summary">
+        <div><span>Queue</span><b id="state"></b></div>
+        <div><span>Attempts</span><b id="attempt"></b></div>
+        <div><span>Elapsed</span><b id="time"></b></div>
+      </div>
+      <p id="message" role="status"></p>
+      <div class="actions">
+        <button class="primary" id="next">Next attempt</button>
+        <button id="replay" hidden>Replay after repair</button>
+      </div>
+      <ol id="timeline" aria-label="Event timeline"></ol>
+    </section>
+  </div>
+  <details><summary>Run the relay against a test endpoint</summary>
+    <p>This page simulates a single event using a virtual clock. It makes no delivery requests. In Node.js, run a real loopback sender and receiver with a temporary queue.</p>
+    <pre>node cli.js demo</pre>
+    <p>The receiver checks signatures, stores events in SQLite and forwards the original key to the destination. Your destination must also deduplicate that key.</p>
+  </details>
+  <footer><span>Built by <a href="https://github.com/Eric-Pacheco95">Eric Pacheco</a></span><a href="https://github.com/Eric-Pacheco95/integration-reliability-lab#quick-start">Run in your environment ↗</a></footer>
+</main>
+</body>
+</html>

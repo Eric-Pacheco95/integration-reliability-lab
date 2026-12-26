@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.db-*
+.env
+.env.*
+local-data/
+.DS_Store

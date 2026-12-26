@@ -1,0 +1,16 @@
+{
+  "name": "integration-reliability-lab",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "description": "A local webhook receiver with durable delivery, idempotency and controlled replay.",
+  "exports": "./relay.js",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node cli.js demo"
+  }
+}
